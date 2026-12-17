@@ -10,6 +10,15 @@ extension UserDefaults {
     private static let lyricsColorsKey = "lyricsColors"
     private static let lyricsOptionsKey = "lyricsOptions"
     private static let hasShownCommonIssuesTipKey = "hasShownCommonIssuesTip"
+    private static let spotifyThemeKey = "spotifyTheme"
+
+    static var spotifyTheme: SpotifyTheme {
+        get {
+            guard let rawValue = container.string(forKey: spotifyThemeKey) else { return .original }
+            return SpotifyTheme(rawValue: rawValue) ?? .original
+        }
+        set { container.set(newValue.rawValue, forKey: spotifyThemeKey) }
+    }
 
     static var musixmatchToken: String {
         get {

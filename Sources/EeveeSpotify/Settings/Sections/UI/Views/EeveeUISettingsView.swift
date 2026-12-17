@@ -3,9 +3,33 @@ import UIKit
 
 struct EeveeUISettingsView: View {
     @State var lyricsColors = UserDefaults.lyricsColors
+    @State private var spotifyTheme = UserDefaults.spotifyTheme
 
     var body: some View {
         List {
+            Section(
+                header: Text("spotify_theme_section".localized),
+                footer: Text("spotify_theme_description".localized)
+            ) {
+                Picker("spotify_theme_picker".localized, selection: $spotifyTheme) {
+                    ForEach(SpotifyTheme.allCases) { theme in
+                        Text(theme.name).tag(theme)
+                    }
+                }
+
+                HStack(spacing: 12) {
+                    themeSwatch("spotify_theme_background".localized, color: spotifyTheme.backgroundHex)
+                    themeSwatch("spotify_theme_surface".localized, color: spotifyTheme.surfaceHex)
+                    themeSwatch("spotify_theme_accent".localized, color: spotifyTheme.accentHex)
+                    themeSwatch("spotify_theme_text".localized, color: spotifyTheme.textHex)
+                }
+                .padding(.vertical, 4)
+            }
+            .onChange(of: spotifyTheme) { theme in
+                UserDefaults.spotifyTheme = theme
+                theme.apply()
+            }
+
             if UserDefaults.lyricsSource.isReplacingLyrics {
                 Section(
                     header: Text("lyrics_background_color_section".localized),
@@ -63,5 +87,18 @@ struct EeveeUISettingsView: View {
         
         .listStyle(GroupedListStyle())
         .animation(.default, value: lyricsColors)
+    }
+
+    private func themeSwatch(_ title: String, color: String) -> some View {
+        VStack(spacing: 4) {
+            Circle()
+                .fill(Color(hex: color))
+                .frame(width: 24, height: 24)
+                .overlay(Circle().stroke(Color.gray.opacity(0.35), lineWidth: 1))
+            Text(title)
+                .font(.caption2)
+                .foregroundColor(.secondary)
+        }
+        .frame(maxWidth: .infinity)
     }
 }

@@ -139,3 +139,11 @@ play_songs_in_any_order = "Play songs in any order";
 organize_listening_queue = "Organize listening queue";
 
 payment_notice = "EeveeSpotify applies patches to unlock certain Premium features. It's free.";
+
+spotify_theme_section = "Spotify theme";
+spotify_theme_description = "Uses color palettes inspired by Spicetify. This changes app accents and EeveeSpotify dialogs; Spotify screens that draw their own colors may keep their original appearance.";
+spotify_theme_picker = "Palette";
+spotify_theme_background = "Background";
+spotify_theme_surface = "Surface";
+spotify_theme_accent = "Accent";
+spotify_theme_text = "Text";

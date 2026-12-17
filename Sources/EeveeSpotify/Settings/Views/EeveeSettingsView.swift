@@ -3,7 +3,7 @@ import UIKit
 
 struct EeveeSettingsView: View {
     let navigationController: UINavigationController
-    static let spotifyAccentColor = Color(hex: "#1ed760")
+    static var spotifyAccentColor: Color { Color(hex: UserDefaults.spotifyTheme.accentHex) }
     
     @State private var hasShownCommonIssuesTip = UserDefaults.hasShownCommonIssuesTip
     @State private var isClearingData = false
@@ -19,7 +19,7 @@ struct EeveeSettingsView: View {
     
     init(navigationController: UINavigationController) {
         self.navigationController = navigationController
-        UIView.appearance().tintColor = UIColor(EeveeSettingsView.spotifyAccentColor)
+        UserDefaults.spotifyTheme.apply()
     }
 
     var body: some View {

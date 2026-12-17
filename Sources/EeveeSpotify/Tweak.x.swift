@@ -51,6 +51,8 @@ struct EeveeSpotify: Tweak {
     }
     
     init() {
+        UserDefaults.spotifyTheme.apply()
+
         if UserDefaults.experimentsOptions.showInstagramDestination {
             InstgramDestinationGroup().activate()
         }

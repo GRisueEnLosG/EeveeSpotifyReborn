@@ -22,7 +22,7 @@ class EncoreLabelHook: ClassHook<UIView> {
             let label = Dynamic.convert(target.subviews.first!, to: UILabel.self)
 
             if !label.hasParent(matching: "Primary") {
-                label.textColor = .white
+                label.textColor = UserDefaults.spotifyTheme.text
             }
         }
 
@@ -40,6 +40,6 @@ class SPTEncorePopUpContainerHook: ClassHook<UIViewController> {
     
     func viewDidAppear(_ animated: Bool) {
         orig.viewDidAppear(animated)
-        containedView().uiView().backgroundColor = UIColor(Color(hex: "#242424"))
+        containedView().uiView().backgroundColor = UserDefaults.spotifyTheme.background
     }
 }
